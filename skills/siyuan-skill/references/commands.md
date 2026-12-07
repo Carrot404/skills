@@ -1,6 +1,6 @@
 # SiYuan CLI — Full Command Reference
 
-Based on `siyuan --help` output (v3.8.10).
+Based on `siyuan --help` output (v3.8.11).
 
 ---
 
@@ -12,7 +12,7 @@ These flags are available on every subcommand (global flags):
 |------|-------------|
 | `-f, --format <table\|json>` | Output format (default: `table`) |
 | `-h, --help` | Show help |
-| `-v, --log-level <string>` | Log level: off, trace, debug, info, warn, error, fatal (defaults to conf.json system.logLevel) |
+| `-v, --log-level <string>` | Log level: `off` / `trace` / `debug` / `info` / `warn` / `error` / `fatal` (defaults to conf.json system.logLevel) |
 | `--version` | Print version |
 | `-w, --workspace <path>` | Workspace path (not needed for `workspace` or `system fonts`; optional for `serve`) |
 | `--dry-run` | Dry run mode: validate and print what would happen without making changes |
@@ -102,7 +102,7 @@ siyuan block [command] -w <path>
 | `delete --id <id>` | `--id <id>` | Delete block |
 | `move --id <id> --parent <id>` | `--id <id>` `--parent <id>` `--previous <id>` | Move block |
 | `dom --id <id>` | `--id <id>` | Get block DOM |
-| `kramdown --id <id>` | `--id <id>` `--mode md\|textmark` (default: `md`) | Get block kramdown |
+| `kramdown --id <id>` | `--id <id>` `--mode md\|textmark` (export mode, default: `md`) | Get block kramdown |
 | `breadcrumb --id <id>` | `--id <id>` | Get block breadcrumb |
 | `batch-get --ids <ids>` | `--ids <id1,id2,...>` | Batch get block info |
 | `batch-kramdown --ids <ids>` | `--ids <id1,id2,...>` | Batch get block kramdown |
@@ -218,9 +218,9 @@ siyuan import [command] -w <path>
 ### Subcommands
 | Command | Flags | Description |
 |---------|-------|-------------|
-| `md --file <path> --notebook <id>` | `--hpath <path>` `--path <path>` (parent internal path, with or without .sy suffix; default: /) | Import Markdown file or directory |
-| `sy --file <path> --notebook <id>` | `--hpath <path>` `--path <path>` (default: /) | Import .sy.zip archive |
-| `data --file <path>` | | Import data backup |
+| `md --file <path> -n <id>` | `--hpath <path>` `--path <path>` (parent internal path, with or without .sy suffix; default: /) `-n, --notebook <id>` | Import Markdown file or directory |
+| `sy --file <path> -n <id>` | `--hpath <path>` `--path <path>` (default: /) `-n, --notebook <id>` | Import .sy.zip archive |
+| `data --file <path>` | | Import data backup (zip) |
 
 ---
 
@@ -458,7 +458,7 @@ siyuan file [command] -w <path>
 |---------|-------|-------------|
 | `list <path>` | | List directory contents |
 | `read <path>` | | Read file content |
-| `write <path> [--file <src>]` | `--file <src>` (default: stdin) | Write file content (from stdin or file) |
+| `write <path>` | `--file <src>` (default: stdin) | Write file content (stdin or --file) |
 | `copy <src> <dst>` | | Copy file or directory |
 | `rename <old> <new>` | | Rename or move file |
 | `delete <path>` | | Delete file or directory |
@@ -479,7 +479,7 @@ siyuan inbox [command] -w <path>
 |---------|-------|-------------|
 | `list` | `-p, --page <int>` (default: 1) | List cloud inbox shorthands |
 | `get --id <id>` | `--id <id>` (required) | Get a cloud inbox shorthand with full markdown |
-| `convert --ids <ids> --notebook <id>` | `--ids <id1,id2,...>` (required) `--notebook <id>` (required) `--path <hPath>` (default: `/`) `--remove-after` (default: true) | Convert cloud inbox shorthands into local documents |
+| `convert --ids <ids> --notebook <id>` | `--ids <id1,id2,...>` (required) `--notebook <id>` (required) `--path <hPath>` (default: `/`, the notebook root) `--remove-after` (default: true) | Convert cloud inbox shorthands into local documents |
 
 ---
 
@@ -507,7 +507,7 @@ siyuan system fonts [--lang <lang>]
 | Command | Flags | Description |
 |---------|-------|-------------|
 | `current-time` | | Show current server time |
-| `fonts` | `--lang <lang>` (default: `en`) | List system fonts as JSON without opening a workspace |
+| `fonts` | `--lang <lang>` (font display name language, BCP 47 or legacy SiYuan language code; default: `en`) | List system fonts as JSON without opening a workspace |
 
 ---
 
@@ -520,11 +520,11 @@ siyuan template [command] -w <path>
 ### Subcommands
 | Command | Flags | Description |
 |---------|-------|-------------|
-| `search [keyword]` | | Search templates; empty keyword lists all |
+| `search [keyword]` | | Search templates (empty keyword lists all) |
 | `get --path <path>` | `--path <path>` | Read template content |
-| `create --name <name>` | `--name <name>` `--data <md>` `--file <path>` (`-` for stdin) `--overwrite` | Create template from markdown content |
+| `create --name <name>` | `--name <name>` `--data <md>` `--file <path>` (`-` for stdin) `--overwrite` | Create a template from markdown content |
 | `save-as --id <id> --name <name>` | `--id <id>` `--name <name>` `--overwrite` | Save a document as a template |
-| `render --path <path> --id <id>` | `--path <path>` `--id <id>` | Render template against a block (preview) |
+| `render --path <path> --id <id>` | `--path <path>` `--id <id>` | Render a template against a block (preview) |
 | `remove --path <path>` | `--path <path>` | Remove a template |
 
 > `--path` accepts absolute path or path relative to `data/templates/` in the workspace.
@@ -553,7 +553,7 @@ Starts the SiYuan kernel HTTP server. All serving-related options below are pass
 | `--readonly <string>` | Read-only mode (default "false") |
 | `--ssl` | Enable HTTPS and WSS |
 | `--safe-mode` | Boot in safe mode |
-| `--wd <string>` | Working directory of SiYuan |
+| `--wd <string>` | Working directory of SiYuan (defaults to the installed SiYuan resources directory) |
 
 > **Note:** `serve` does not require `-w` flag; it starts the kernel which then loads the workspace.
 
@@ -568,9 +568,9 @@ siyuan completion [command]
 ### Subcommands
 | Command | Flags | Description |
 |---------|-------|-------------|
-| `bash` | | Generate autocompletion script for bash |
-| `fish` | | Generate autocompletion script for fish |
-| `powershell` | | Generate autocompletion script for powershell |
-| `zsh` | | Generate autocompletion script for zsh |
+| `bash` | `--no-descriptions` | Generate the autocompletion script for bash |
+| `fish` | `--no-descriptions` | Generate the autocompletion script for fish |
+| `powershell` | `--no-descriptions` | Generate the autocompletion script for powershell |
+| `zsh` | `--no-descriptions` | Generate the autocompletion script for zsh |
 
-Generate autocompletion script for the specified shell.
+Generate the autocompletion script for the specified shell. `--no-descriptions` disables completion descriptions in the generated script.
