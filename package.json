@@ -20,7 +20,7 @@
     "groups:generate": "node scripts/generate-skill-groups.mjs",
     "groups:check": "node scripts/generate-skill-groups.mjs --check",
     "sources:add": "git submodule add",
-    "sources:init": "git submodule update --init --recursive",
+    "sources:init": "git submodule update --init",
     "update": "node scripts/update-skills.mjs",
     "site:prepare": "node scripts/build-site-assets.mjs",
     "site:dev": "pnpm run site:prepare && astro dev --root site --host",

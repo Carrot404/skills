@@ -30,15 +30,10 @@ npx skills add Carrot404/skills --skill <skill-name>
 环境要求：Node.js `>=22.20.0`、pnpm `10.34.4`。
 
 ```bash
-git clone --recurse-submodules https://github.com/Carrot404/skills.git
+git clone https://github.com/Carrot404/skills.git
 cd skills
-pnpm install
-```
-
-如果克隆时没有初始化子模块，可稍后执行：
-
-```bash
 pnpm run sources:init
+pnpm install
 ```
 
 ### 目录结构
