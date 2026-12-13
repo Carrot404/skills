@@ -78,11 +78,6 @@
       }
     ]
   },
-  "html-plan": {
-    "submodule": "sources/claude-plugins-community",
-    "skillPath": "html-plan/skills/html-plan",
-    "category": "development"
-  },
   "academic-slides": {
     "submodule": "sources/evoskills",
     "skillPath": "skills/academic-slides",

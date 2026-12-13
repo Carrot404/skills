@@ -16,9 +16,6 @@
 [submodule "sources/anthropic-skills"]
 	path = sources/anthropic-skills
 	url = https://github.com/anthropics/skills
-[submodule "sources/claude-plugins-community"]
-	path = sources/claude-plugins-community
-	url = https://github.com/anthropics/claude-plugins-community
 [submodule "sources/vercel-skills"]
 	path = sources/vercel-skills
 	url = https://github.com/vercel-labs/skills
