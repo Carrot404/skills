@@ -119,6 +119,17 @@
       }
     ]
   },
+  "webx": {
+    "submodule": "sources/ls-skills",
+    "skillPath": "skills/webx",
+    "category": "productivity",
+    "requirements": [
+      {
+        "title": "webx CLI",
+        "description": "需要在 PATH 中提供 webx 命令，版本不低于 0.1.0。"
+      }
+    ]
+  },
   "agent-ssh-cli": {
     "category": "development"
   },

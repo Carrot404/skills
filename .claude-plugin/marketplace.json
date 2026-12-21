@@ -56,7 +56,8 @@
         "./skills/paper-rebuttal",
         "./skills/patent-disclosure",
         "./skills/pdf",
-        "./skills/siyuan-skill"
+        "./skills/siyuan-skill",
+        "./skills/webx"
       ]
     }
   ]

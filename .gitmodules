@@ -34,3 +34,6 @@
 [submodule "sources/herdr-core"]
 	path = sources/herdr-core
 	url = https://github.com/herdrdev/herdr-core.git
+[submodule "sources/ls-skills"]
+	path = sources/ls-skills
+	url = https://github.com/what1f/ls-skills
