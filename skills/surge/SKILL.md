@@ -23,7 +23,21 @@ click through the GUI.
    `surge-cli help <command>` (for example `help rule match`, `help dump`)
    shows detailed usage. Use it when unsure about syntax before falling back
    to the reference file.
-5. `surge-cli --check <path>` validates a profile file without a running Surge.
+5. surge-cli cannot control Surge from inside an agent sandbox. Controlling
+   Surge lets a process send network requests and change routing, which is
+   beyond what a sandbox is meant to allow, so sandboxes block it by design.
+   If surge-cli reports that it couldn't connect to Surge or verify its
+   identity, Surge is most likely running: rerun the command outside the
+   sandbox with the user's approval. Alternatively, the user may choose to
+   give you access from inside the sandbox by enabling
+   `external-controller-access` in Surge, providing its port and password,
+   and allowing the sandbox to connect to local TCP ports, which most agent
+   sandboxes block by default. Then connect with `--remote 127.0.0.1:<port>`
+   and supply the password through `SURGE_CLI_PASSWORD` or
+   `--password-stdin`. These are the user's decisions: do not change sandbox
+   settings yourself, and never start or restart Surge yourself to fix a
+   connection error.
+6. `surge-cli --check <path>` validates a profile file without a running Surge.
    For editor integration, `surge-cli lsp` provides offline stdio diagnostics;
    unknown `[General]` keys are reported as warnings. It is a persistent LSP
    server, not a one-shot validation command.
@@ -42,6 +56,7 @@ Match the question to the command family; full semantics are in the
 | What is wrong with a Tailscale/WireGuard tunnel? | `proxy-runtime-status "<policy-name>"` (name from `dump policy`; a line-hash also works) — it exposes handshakes, DERP, Exit Node, and peer paths that nothing else shows |
 | What is Surge resolving this to? | `dns lookup <domain>`, `dns trace` for the resolver log, `geoip <ip>` for GEOIP/IP-ASN database checks, `flush dns` |
 | What happened just now? | `log memory 500` (all levels, recent), `log file 1000` (longer history), `log watch` (follow live), `logbook`, `script-log` |
+| Need more detail in the logs | `diagnostic-setting set log-level verbose`, reproduce, read the log, then `diagnostic-setting set log-level notify` — the level is a per-device setting kept across restarts, not part of the profile |
 | What connections/traffic exist? | `dump active\|recent\|request\|traffic\|traffic-stat\|traffic-stat-host`, `dump traffic-stat-breakdown policy host` (each policy's hosts), `dump traffic-stat-records today` (per host, policy and interface, with request counts), `watch request`, `watch speed`, `kill <id>` |
 | Capture and analyze HTTP traffic | `set ReplicaSessionParameters.*` + `feature set capture on\|off`, then `capture-session list`, `capture-session dump <session> [filter=TEXT]`, `capture-session data <session> <key> <request\|response>` — follow the workflow in command-reference 3.14.2; saved sessions keep every request after `dump recent` has dropped it |
 | Change routing behavior now | `mode set`, `global-policy set`, `policy-group set`, `policy-avoid add`, `rule temp add`, `set` |
