@@ -130,6 +130,17 @@
       }
     ]
   },
+  "kami": {
+    "submodule": "sources/kami",
+    "skillPath": "skills/kami",
+    "category": "productivity",
+    "requirements": [
+      {
+        "title": "Python 3",
+        "description": "运行构建脚本需要 Python 3；默认导出 PDF 使用 WeasyPrint，生成可编辑 PPTX 使用 python-pptx。"
+      }
+    ]
+  },
   "agent-ssh-cli": {
     "category": "development"
   },

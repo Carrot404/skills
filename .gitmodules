@@ -37,3 +37,6 @@
 [submodule "sources/ls-skills"]
 	path = sources/ls-skills
 	url = https://github.com/what1f/ls-skills
+[submodule "sources/kami"]
+	path = sources/kami
+	url = https://github.com/tw93/Kami
